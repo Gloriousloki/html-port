@@ -1,0 +1,7 @@
+To add the BIT logo:
+1. Save your logo image as 'bit_logo.png' in this folder
+2. Recommended size: 100x100 pixels or larger
+3. Supported formats: PNG, JPG, JPEG
+4. The system will automatically display it in the header
+
+Until you upload the logo, a default emoji placeholder (🎓) will be shown.

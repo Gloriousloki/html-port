@@ -1,0 +1,286 @@
+================================================================================
+  SMAPTS - COMPLETE FILE STRUCTURE
+================================================================================
+
+smapts/
+│
+├── 📂 admin/                        [Admin Module - 6 files]
+│   ├── allocations.php              → Mentor-Student allocation management
+│   ├── dashboard.php                → Admin dashboard with statistics
+│   ├── manage_mentors.php           → CRUD operations for mentors
+│   ├── manage_students.php          → CRUD operations for students
+│   ├── profile.php                  → Admin profile view
+│   └── reports.php                  → Performance reports & export
+│
+├── 📂 mentor/                       [Mentor Module - 6 files]
+│   ├── dashboard.php                → Mentor dashboard with mentee overview
+│   ├── meetings.php                 → Schedule & manage meetings
+│   ├── my_mentees.php               → View all assigned mentees
+│   ├── notifications.php            → Notification center
+│   ├── profile.php                  → Mentor profile view
+│   └── view_mentee.php              → Detailed mentee view with KPI charts
+│
+├── 📂 student/                      [Student Module - 4 files]
+│   ├── dashboard.php                → Student dashboard
+│   ├── kpi.php                      → Detailed KPI analytics with charts
+│   ├── notifications.php            → Notification center
+│   └── profile.php                  → Edit profile & upload files
+│
+├── 📂 assets/                       [Static Resources]
+│   ├── 📂 css/
+│   │   └── style.css                → Main stylesheet (500+ lines)
+│   │
+│   ├── 📂 js/
+│   │   └── main.js                  → JavaScript functions & Chart.js setup
+│   │
+│   ├── 📂 images/
+│   │   └── placeholder.txt          → Logo upload instructions
+│   │
+│   └── 📂 uploads/
+│       ├── 📂 photos/               → Student profile photos storage
+│       └── 📂 resumes/              → Student resume PDFs storage
+│
+├── 📂 config/                       [Configuration Files]
+│   ├── config.php                   → Application configuration & helpers
+│   └── database.php                 → Database connection class
+│
+├── 📂 includes/                     [Shared Components]
+│   ├── allocation_engine.php        → Rule-based allocation algorithm
+│   ├── auth.php                     → Authentication handler
+│   ├── footer.php                   → Common footer with branding
+│   └── header.php                   → Common header with navigation
+│
+├── 📄 index.php                     → Login page (entry point)
+├── 📄 logout.php                    → Logout handler
+├── 📄 database.sql                  → Database schema & sample data
+├── 📄 .htaccess                     → Apache configuration
+│
+└── 📚 Documentation/
+    ├── README.txt                   → Comprehensive setup guide (500+ lines)
+    ├── SETUP_GUIDE.md               → Quick 5-minute setup instructions
+    ├── FEATURES.txt                 → Complete feature list
+    ├── PROJECT_SUMMARY.txt          → Project overview & statistics
+    └── FILE_STRUCTURE.txt           → This file
+
+================================================================================
+FILE COUNT SUMMARY
+================================================================================
+
+PHP Files:                  24 files
+  - Admin Module:            6 files
+  - Mentor Module:           6 files
+  - Student Module:          4 files
+  - Core System:             4 files
+  - Configuration:           2 files
+  - Authentication:          2 files
+
+CSS Files:                   1 file
+JavaScript Files:            1 file
+SQL Files:                   1 file
+Configuration Files:         1 file (.htaccess)
+Documentation Files:         5 files
+
+TOTAL FILES:                32+ files
+
+================================================================================
+KEY FILES DESCRIPTION
+================================================================================
+
+CORE ENTRY POINTS:
+------------------
+index.php           → Login page (public access)
+logout.php          → Session termination
+admin/dashboard.php → Admin home (after login)
+mentor/dashboard.php→ Mentor home (after login)
+student/dashboard.php→ Student home (after login)
+
+CRITICAL SYSTEM FILES:
+----------------------
+config/database.php → Database connection (PDO)
+config/config.php   → App constants & helper functions
+includes/auth.php   → Authentication & session management
+includes/allocation_engine.php → Auto-allocation algorithm
+
+MAIN FEATURES:
+--------------
+admin/allocations.php    → Auto & manual allocation
+admin/reports.php        → KPI reports & CSV export
+mentor/view_mentee.php   → Student KPI with Chart.js
+student/kpi.php          → Student KPI analytics
+mentor/meetings.php      → Meeting management
+
+UI COMPONENTS:
+--------------
+includes/header.php → Institution header + navigation
+includes/footer.php → Footer with copyright
+assets/css/style.css→ Custom BIT-themed styling
+assets/js/main.js   → JavaScript utilities
+
+DATA FILES:
+-----------
+database.sql        → MySQL schema (8 tables)
+uploads/photos/     → Student photos (JPG/PNG)
+uploads/resumes/    → Student resumes (PDF)
+
+================================================================================
+DATABASE SCHEMA (8 Tables)
+================================================================================
+
+1. users              → Login credentials & roles
+2. mentors            → Mentor profiles & specialization
+3. students           → Student bio-data & preferences
+4. allocations        → Mentor-student mapping history
+5. meetings           → Meeting schedules & feedback
+6. notifications      → Alerts & reminders
+7. kpi_metrics        → Performance tracking data
+8. system_settings    → Application configuration
+
+================================================================================
+CODE ORGANIZATION PATTERN
+================================================================================
+
+Each Module Follows:
+  📄 dashboard.php     → Overview/landing page
+  📄 manage_*.php      → CRUD operations (admin only)
+  📄 view_*.php        → Detail view pages
+  📄 profile.php       → User profile
+  📄 notifications.php → Notification center
+
+Common Pattern in PHP Files:
+  1. Include config & auth
+  2. Check user role
+  3. Process form submissions
+  4. Fetch data from database
+  5. Include header
+  6. Display content
+  7. Include footer
+
+================================================================================
+NAMING CONVENTIONS
+================================================================================
+
+PHP Files:    lowercase_with_underscores.php
+CSS Classes:  kebab-case or BEM notation
+Functions:    camelCase
+Variables:    snake_case
+Constants:    UPPER_CASE
+Database:     snake_case
+
+================================================================================
+RESPONSIVE DESIGN
+================================================================================
+
+Mobile First Approach:
+  - Bootstrap 5 grid system
+  - Responsive tables
+  - Mobile navigation
+  - Touch-friendly buttons
+  - Optimized charts
+
+Breakpoints:
+  - Mobile:  <768px
+  - Tablet:  768px - 1024px
+  - Desktop: >1024px
+
+================================================================================
+EXTERNAL DEPENDENCIES
+================================================================================
+
+CDN Resources:
+  ✓ Bootstrap 5.3.0 (CSS & JS)
+  ✓ Bootstrap Icons 1.10.0
+  ✓ Chart.js 4.4.0
+
+No other external dependencies required!
+All core functionality is custom-built.
+
+================================================================================
+SECURITY FILES & FEATURES
+================================================================================
+
+.htaccess           → Apache security settings
+config/config.php   → XSS protection helpers
+includes/auth.php   → Session management & role checks
+All PHP files       → PDO prepared statements
+
+Security Measures:
+  ✓ Password hashing (bcrypt)
+  ✓ SQL injection prevention
+  ✓ XSS protection
+  ✓ CSRF via sessions
+  ✓ File upload validation
+  ✓ Direct access prevention
+
+================================================================================
+CUSTOMIZATION GUIDE
+================================================================================
+
+To Modify:
+  Colors      → assets/css/style.css (:root variables)
+  Logo        → assets/images/bit_logo.png
+  Institute   → config/config.php (constants)
+  Domains     → admin/manage_*.php (dropdown options)
+  Database    → config/database.php (credentials)
+
+================================================================================
+DEPLOYMENT CHECKLIST
+================================================================================
+
+Before Going Live:
+  ☐ Update database credentials
+  ☐ Change default passwords
+  ☐ Upload institute logo
+  ☐ Set folder permissions (chmod 755/777)
+  ☐ Enable error logging
+  ☐ Disable display_errors in production
+  ☐ Test all user roles
+  ☐ Verify email notifications (if enabled)
+  ☐ Backup database
+  ☐ Review security settings
+
+================================================================================
+BACKUP RECOMMENDATIONS
+================================================================================
+
+Regular Backups:
+  1. Database: Export 'smapts' via phpMyAdmin
+  2. Uploads: Backup assets/uploads/ folder
+  3. Config: Backup config/ folder
+
+Backup Before:
+  - Major changes
+  - Version updates
+  - Data imports
+  - User demonstrations
+
+================================================================================
+TROUBLESHOOTING FILES
+================================================================================
+
+If Issues:
+  1. Check: config/database.php (connection)
+  2. Check: .htaccess (server config)
+  3. Check: PHP error logs
+  4. Check: Apache error logs
+  5. Check: Browser console (JS errors)
+
+Logs Location:
+  - XAMPP: xampp/apache/logs/error.log
+  - WAMP:  wamp/logs/apache_error.log
+
+================================================================================
+PROJECT READY FOR
+================================================================================
+
+✅ Development
+✅ Testing
+✅ Demonstration
+✅ Submission
+✅ Documentation
+✅ Deployment
+
+All files are properly organized and documented!
+
+================================================================================
+                        END OF FILE STRUCTURE
+================================================================================

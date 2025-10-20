@@ -1,0 +1,28 @@
+# SMAPTS - Smart Mentorship and Academic Performance Tracking System
+# Apache Configuration
+
+# Enable error reporting (disable in production)
+php_flag display_errors On
+php_flag display_startup_errors On
+
+# Set default timezone
+php_value date.timezone "Asia/Kolkata"
+
+# Increase upload limits
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Prevent directory browsing
+Options -Indexes
+
+# Custom error pages (optional)
+# ErrorDocument 404 /smapts/404.php
+# ErrorDocument 403 /smapts/403.php
+# ErrorDocument 500 /smapts/500.php
