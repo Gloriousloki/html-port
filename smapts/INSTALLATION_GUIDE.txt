@@ -1,0 +1,254 @@
+================================================================================
+SMAPTS - Smart Mentorship and Academic Performance Tracking System
+INSTALLATION GUIDE
+================================================================================
+
+Bangalore Institute of Technology
+Department of Information Science and Engineering
+
+================================================================================
+SYSTEM REQUIREMENTS
+================================================================================
+
+Minimum Requirements:
+- Web Server: Apache 2.4+ or Nginx 1.18+
+- PHP: Version 7.4 or higher
+- MySQL: Version 8.0 or higher
+- RAM: 2GB minimum, 4GB recommended
+- Storage: 1GB free space minimum
+- Browser: Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+
+PHP Extensions Required:
+- PDO MySQL
+- GD Library (for image processing)
+- JSON
+- Session
+- Filter
+- Hash
+
+================================================================================
+INSTALLATION STEPS
+================================================================================
+
+STEP 1: PREPARE THE ENVIRONMENT
+-------------------------------
+1. Ensure web server is running (Apache/Nginx)
+2. Verify PHP and MySQL are installed and configured
+3. Create a new directory in your web root: /smapts/
+4. Extract all project files to this directory
+
+STEP 2: DATABASE SETUP
+----------------------
+1. Login to MySQL as administrator:
+   mysql -u root -p
+
+2. Create database and user:
+   CREATE DATABASE smapts CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER 'smapts_user'@'localhost' IDENTIFIED BY 'your_secure_password';
+   GRANT ALL PRIVILEGES ON smapts.* TO 'smapts_user'@'localhost';
+   FLUSH PRIVILEGES;
+   EXIT;
+
+3. Import database schema:
+   mysql -u smapts_user -p smapts < database/smapts_schema.sql
+
+4. Import sample data (optional for testing):
+   mysql -u smapts_user -p smapts < database/sample_data.sql
+
+STEP 3: CONFIGURATION
+--------------------
+1. Edit config/database.php:
+   - Update $host (usually 'localhost')
+   - Update $db_name to 'smapts'
+   - Update $username to 'smapts_user'
+   - Update $password to your database password
+
+2. Set file permissions (Linux/Mac):
+   chmod 755 smapts/
+   chmod 755 assets/uploads/
+   chmod 755 assets/uploads/photos/
+   chmod 755 assets/uploads/resumes/
+   chmod 644 config/database.php
+
+3. For Windows (using Command Prompt as Administrator):
+   icacls "assets\uploads" /grant Users:F /T
+
+STEP 4: WEB SERVER CONFIGURATION
+-------------------------------
+
+For Apache (.htaccess already included):
+- Ensure mod_rewrite is enabled
+- Verify AllowOverride is set to All
+
+For Nginx (add to server block):
+location /smapts/ {
+    try_files $uri $uri/ /smapts/index.php?$query_string;
+}
+
+location ~ \.php$ {
+    fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+    fastcgi_index index.php;
+    include fastcgi_params;
+}
+
+STEP 5: PHP CONFIGURATION
+------------------------
+Update php.ini with recommended settings:
+
+upload_max_filesize = 10M
+post_max_size = 12M
+max_execution_time = 300
+memory_limit = 256M
+session.gc_maxlifetime = 86400
+date.timezone = Asia/Kolkata
+
+Restart web server after changes.
+
+STEP 6: VERIFY INSTALLATION
+---------------------------
+1. Open browser and navigate to: http://your-domain/smapts/
+2. You should see the SMAPTS login page
+3. Try logging in with default admin account:
+   Username: admin
+   Password: password123
+
+================================================================================
+DEFAULT ACCOUNTS
+================================================================================
+
+ADMIN ACCOUNT:
+Username: admin
+Password: password123
+Email: admin@bit.edu.in
+
+SAMPLE MENTOR ACCOUNTS:
+Username: mentor1, Password: password123 (Dr. Rajesh Kumar - AI)
+Username: mentor2, Password: password123 (Prof. Priya Sharma - Web Dev)
+Username: mentor3, Password: password123 (Dr. Suresh Nair - Data Science)
+
+SAMPLE STUDENT ACCOUNTS:
+Username: student1, Password: password123 (Aarav Patel - 4th Year)
+Username: student2, Password: password123 (Diya Sharma - 4th Year)
+Username: student3, Password: password123 (Arjun Kumar - 3rd Year)
+
+================================================================================
+POST-INSTALLATION SETUP
+================================================================================
+
+1. CHANGE DEFAULT PASSWORDS:
+   - Login as admin
+   - Go to Settings > User Management
+   - Change all default passwords
+
+2. CONFIGURE SYSTEM SETTINGS:
+   - Upload institute logo
+   - Update institute information
+   - Configure notification settings
+   - Set KPI thresholds
+
+3. ADD REAL DATA:
+   - Remove sample data if not needed
+   - Add actual mentors and students
+   - Configure allocation rules
+   - Set up proper user accounts
+
+4. BACKUP CONFIGURATION:
+   - Create database backup
+   - Backup configuration files
+   - Document any custom changes
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+COMMON ISSUES AND SOLUTIONS:
+
+1. "Database connection failed"
+   - Check database credentials in config/database.php
+   - Verify MySQL service is running
+   - Test database connection manually
+
+2. "Permission denied" errors
+   - Check file/folder permissions
+   - Ensure web server has write access to uploads directory
+   - Verify PHP has permission to create sessions
+
+3. "File upload not working"
+   - Check PHP upload settings (upload_max_filesize, post_max_size)
+   - Verify uploads directory permissions
+   - Check available disk space
+
+4. "Page not found" errors
+   - Verify web server configuration
+   - Check .htaccess file (Apache)
+   - Ensure URL rewriting is enabled
+
+5. "Session expired" messages
+   - Check PHP session configuration
+   - Verify session directory permissions
+   - Increase session timeout if needed
+
+6. Charts not displaying
+   - Check JavaScript console for errors
+   - Verify Chart.js library is loading
+   - Ensure browser JavaScript is enabled
+
+DEBUGGING STEPS:
+1. Enable PHP error reporting in development
+2. Check web server error logs
+3. Check MySQL error logs
+4. Use browser developer tools
+5. Verify all required PHP extensions are loaded
+
+================================================================================
+SECURITY CHECKLIST
+================================================================================
+
+BEFORE GOING LIVE:
+□ Change all default passwords
+□ Remove sample data
+□ Set proper file permissions
+□ Enable HTTPS
+□ Configure firewall rules
+□ Set up regular backups
+□ Update PHP and MySQL to latest versions
+□ Configure proper error handling
+□ Set up monitoring and logging
+□ Review and test all user roles
+
+================================================================================
+MAINTENANCE
+================================================================================
+
+REGULAR TASKS:
+- Weekly: Check error logs, verify backups
+- Monthly: Update KPI data, clean old notifications
+- Quarterly: Review user accounts, update system
+- Annually: Review allocation rules, system audit
+
+BACKUP SCHEDULE:
+- Daily: Database backup
+- Weekly: Full system backup
+- Monthly: Archive old data
+
+================================================================================
+SUPPORT INFORMATION
+================================================================================
+
+For technical support:
+Email: admin@bit.edu.in
+Phone: +91-80-XXXXXXXX
+
+Documentation: Check README.md for detailed feature information
+Updates: Contact system administrator for updates and patches
+
+================================================================================
+END OF INSTALLATION GUIDE
+================================================================================
+
+Installation completed successfully!
+Access your SMAPTS system at: http://your-domain/smapts/
+
+Thank you for choosing SMAPTS for your mentorship management needs.
+
+© 2025 Bangalore Institute of Technology – Smart Mentorship Portal
