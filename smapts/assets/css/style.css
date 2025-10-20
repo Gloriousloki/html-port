@@ -1,0 +1,370 @@
+/* 
+ * SMAPTS - Smart Mentorship and Academic Performance Tracking System
+ * Main Stylesheet
+ * Bangalore Institute of Technology - ISE Department
+ */
+
+:root {
+    --bit-primary: #0d47a1;
+    --bit-secondary: #1976d2;
+    --bit-accent: #2196f3;
+    --bit-light: #bbdefb;
+    --bit-dark: #01579b;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    --danger-color: #dc3545;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+/* Institution Header */
+.institution-header {
+    background: linear-gradient(135deg, var(--bit-primary) 0%, var(--bit-dark) 100%);
+    color: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.institution-header .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.institution-header .logo {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 8px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.institution-header .logo img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.institution-header .logo-placeholder {
+    font-size: 24px;
+    color: var(--bit-primary);
+    font-weight: bold;
+}
+
+.institution-header h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+.institution-header h2 {
+    font-size: 1rem;
+    margin: 0;
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+/* Navigation */
+.navbar-custom {
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar-custom .nav-link {
+    color: var(--bit-primary) !important;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.navbar-custom .nav-link:hover {
+    color: var(--bit-secondary) !important;
+    background: var(--bit-light);
+    border-radius: 5px;
+}
+
+.navbar-custom .nav-link.active {
+    color: white !important;
+    background: var(--bit-primary);
+    border-radius: 5px;
+}
+
+/* Main Content */
+.main-content {
+    padding: 30px 0;
+    min-height: calc(100vh - 250px);
+}
+
+/* Login Page */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    overflow: hidden;
+    max-width: 450px;
+    width: 100%;
+}
+
+.login-header {
+    background: linear-gradient(135deg, var(--bit-primary) 0%, var(--bit-dark) 100%);
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.login-header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.login-header p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.login-body {
+    padding: 40px;
+}
+
+.form-control:focus {
+    border-color: var(--bit-secondary);
+    box-shadow: 0 0 0 0.2rem rgba(33, 150, 243, 0.25);
+}
+
+.btn-primary {
+    background: var(--bit-primary);
+    border-color: var(--bit-primary);
+}
+
+.btn-primary:hover {
+    background: var(--bit-dark);
+    border-color: var(--bit-dark);
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: transform 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.stat-card {
+    background: linear-gradient(135deg, var(--bit-primary) 0%, var(--bit-secondary) 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.stat-card h3 {
+    font-size: 2.5rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.stat-card p {
+    margin: 0;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.stat-card.success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.stat-card.warning {
+    background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+}
+
+.stat-card.danger {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+}
+
+/* KPI Badge */
+.kpi-badge {
+    display: inline-block;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.kpi-badge.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.kpi-badge.warning {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.kpi-badge.danger {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Tables */
+.table-custom {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.table-custom thead {
+    background: var(--bit-primary);
+    color: white;
+}
+
+.table-custom tbody tr:hover {
+    background: var(--bit-light);
+}
+
+/* Notification Badge */
+.notification-badge {
+    position: relative;
+}
+
+.notification-badge .badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #dc3545;
+    border-radius: 10px;
+    font-size: 0.7rem;
+}
+
+/* Footer */
+.footer {
+    background: linear-gradient(135deg, var(--bit-dark) 0%, var(--bit-primary) 100%);
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 50px;
+}
+
+/* Profile Photo */
+.profile-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--bit-primary);
+}
+
+.profile-photo-small {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Chart Container */
+.chart-container {
+    position: relative;
+    height: 300px;
+    margin: 20px 0;
+}
+
+/* Alert */
+.alert-custom {
+    border-left: 4px solid var(--bit-primary);
+    border-radius: 5px;
+}
+
+/* Buttons */
+.btn-custom {
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.btn-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .institution-header h1 {
+        font-size: 1.2rem;
+    }
+    
+    .institution-header h2 {
+        font-size: 0.9rem;
+    }
+    
+    .stat-card h3 {
+        font-size: 2rem;
+    }
+    
+    .login-body {
+        padding: 30px 20px;
+    }
+}
+
+/* Loading Spinner */
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Meeting Status */
+.meeting-status {
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.meeting-status.scheduled {
+    background: #cfe2ff;
+    color: #084298;
+}
+
+.meeting-status.completed {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.meeting-status.cancelled {
+    background: #f8d7da;
+    color: #842029;
+}
