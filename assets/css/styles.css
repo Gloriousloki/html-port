@@ -1,0 +1,9 @@
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; }
+.navbar-brand .text-primary { color: #0d6efd !important; }
+.card-kpi {
+  border-left: 4px solid #0d6efd;
+}
+.kpi-green { background-color: #e8f5e9; }
+.kpi-yellow { background-color: #fffde7; }
+.kpi-red { background-color: #ffebee; }
+.logo-upload { max-width: 180px; }
